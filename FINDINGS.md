@@ -216,3 +216,69 @@ better than Cash 5 (43.9%) and comparable to the best scratch-offs (89.6%).
 None of them are positive, none can be tracked, and the progressive cannot
 close a $40M gap. The remaining open item is narrow: **pull the exact
 published RTP per game from the in-app rules** and rank them.
+
+---
+
+## 2026-08-19 (later still) — Live data acquired; which game to play
+
+### The public endpoints
+
+The nclottery.com front end calls three undocumented but public JSON
+endpoints, now wired into `digital_instant_tracker.py`:
+
+| Data | Endpoint |
+|---|---|
+| 80-game catalog w/ odds | `nclottery.com/Data/digital-instants-active-display-web.json.aspx` |
+| NeoGames progressive pools | `northcarolinawebapi.npi.nclottery.com/api/pjp/getprogressivejackpots` |
+| IWG progressive pools | `services.nclottery.com/api/v1/vendors/iwg/getjackpots` |
+
+The catalog gives per-game overall odds (`odds`), top-prize odds
+(`odds_top_prize`), and the progressive pool each game feeds (`ncelPjpId`).
+**It does not carry RTP.** Confirmed that the public game page does not
+either — RTP is served only inside an authenticated game session.
+
+### Live progressive ranking (2026-08-19)
+
+| Game | Pool | Top-prize odds | $/play | Hit freq |
+|---|---|---|---|---|
+| **Quick 6 Extra** | $1,060,536 | 1 in 51,778,170 | **0.0205** | 1 in 5.25 |
+| PowerMax Cash | $1,681,467 | 1 in 150,000,000 | 0.0112 | 1 in 3.73 |
+| Wheel of Fortune / Monopoly / Outlaw's Loot | $225,963 | 1 in 50,000,000 | 0.0045 | ~1 in 3.85 |
+| Multiplier Jackpots | $801 | 1 in 200,000 | 0.0040 | 1 in 3.80 |
+| Wheel of Bonuses / **Bison Bonanza** | $95,961 | 1 in 31,034,483 | 0.0031 | 1 in 3.59 |
+| Multiplier Mania / Jungle Tumble / Jackpot Spectacular / Banker's Vault | $81,560 | 1 in 40,000,000 | 0.0020 | ~1 in 4.0 |
+| Lamp: Dark Arts / Pantheon: Tides / Magic Winnings Vegas | $119,306 | 1 in 64,579,256 | 0.0018 | ~1 in 3.85 |
+| Bigfoot Bucks | $768 | 1 in 500,000 | 0.0015 | 1 in 3.86 |
+
+**Quick 6 Extra is ~6.6x richer than Bison Bonanza right now.** Note the
+biggest pool (PowerMax, $1.68M) is NOT the best value — its 1-in-150M odds
+are three times longer.
+
+**Bison Bonanza is near the bottom of its own cycle.** The Epic tier resets
+at $50,000 and currently sits at $95,961, so it was won recently. It is a
+comparatively poor moment to play the game this project started on.
+
+### Unit caveat
+
+The catalog does not state which wager its odds refer to. Bison Bonanza's
+catalog value (1 in 31,034,483) does not reconcile with the in-app
+disclosure of 1 in 12,000,000 at $30 — the catalog figure may be the Epic
+tier alone while the in-app number covers all three tiers, or they may use
+different reference wagers. **The relative ranking is unaffected** (one
+convention across all games); the absolute percentage of wager is not
+determinable from public data.
+
+### Multiplier Jackpots: short odds, empty pool
+
+1 in 200,000 for the top prize — 150x shorter than anything else on the
+board — but the pool is only $801, so it lands mid-table. Worth re-checking:
+if that pool ever accumulates meaningfully against 1-in-200,000 odds, it
+would move faster than any other game here. It is the one worth watching.
+
+### Bottom line on game selection
+
+Progressive richness is the only publicly observable, time-varying EV
+component, and its full spread (0.0015 to 0.0205 per play) is far smaller
+than plausible RTP differences between games. **So the honest answer is that
+game selection cannot be resolved from outside the app.** The decisive field
+is per-game RTP under "View Official Game Rules."
