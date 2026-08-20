@@ -17,10 +17,22 @@ CONFIRMED from nclottery.com:
     "the odds to win a progressive jackpot on a $2.00 wager are two times
      more likely than a $1.00 wager."
 
-UNCONFIRMED (the number that decides everything):
-  - The actual per-wager jackpot odds. Reporting conflicts: 1-in-62M,
-    1-in-3.1M, and a 1-in-30M figure that was an illustrative example.
-  - Base RTP. NC does not publish it for digital instants.
+RESOLVED 2026-08-19 (from the in-app game rules):
+  - Progressive jackpot odds at a $30 wager: 1 in 12,000,000.
+    Scaling proportionally, that is 1 in 360,000,000 PER DOLLAR wagered.
+  - This kills the progressive edge. See breakeven table below.
+
+STRUCTURAL FINDING -- these are NOT slots:
+  NC digital instants use a predetermined finite pool ("a fixed number of
+  digital tickets, and a fixed number of those are winners"), not a random
+  number generator. They are electronic scratch-offs, and the same
+  end-of-life EV logic would apply IF the data existed. It does not:
+  NC publishes live prizes-remaining for physical scratch-offs but NOT
+  for digital instants. That gap is what closes the tracking angle.
+
+  Per-game RTP IS published, via "View Official Game Rules" inside each
+  game in the app. Statewide digital payout was budgeted at ~87%; overall
+  lottery payout rose from 66% (FY2023) to 76% (FY2025) on the digital shift.
 
 Observed EPIC levels reached: $343,099 (7/2024), $677K, $865,960,
 $1,000,000 (10/2024, first time), $1,400,000 (1/2026).
@@ -52,7 +64,9 @@ print("""
 JACKPOT LEVEL REQUIRED FOR +EV
   EV/$1 = base_RTP + jackpot / odds_per_dollar ; need >= 1.00
 """)
-ODDS = [3_100_000, 30_000_000, 62_000_000]
+# per-DOLLAR jackpot odds. Confirmed value first; earlier press figures kept
+# for contrast to show how far off the reporting was.
+ODDS = [360_000_000, 30_000_000, 3_100_000]
 print(f"  {'base RTP':>9}" + "".join(f"{'@1-in-'+f'{n/1e6:.1f}M':>16}" for n in ODDS))
 for rtp in (0.85, 0.88, 0.90, 0.92):
     row = "".join(f"{'$'+format((1-rtp)*n, ',.0f'):>16}" for n in ODDS)
@@ -63,16 +77,17 @@ for level, label in OBSERVED_EPIC:
     print(f"    ${level:>9,}   {label}")
 
 print("""
-  READ: at 1-in-3.1M the game would be strongly +EV above ~$372K, a level
-  it reaches every few months. At 1-in-30M or 1-in-62M it never gets there.
+  CONFIRMED COLUMN IS 1-in-360M. At ~87% base RTP the progressive would need
+  to reach ~$46,800,000 to break even. It resets at $50,000, and the largest
+  digital instant jackpot in NC history is $6,700,000 -- a $40.1M shortfall.
 
-  SKEPTICAL PRIOR: it is almost certainly the long odds. A game that flipped
-  +EV at routinely-reached jackpot levels would be a rolldown-grade exploit,
-  and those get closed fast (Cash WinFall lasted 8 years and was killed).
-  Bison Bonanza has run untouched since April 2024. That is evidence against.
+  VERDICT: the progressive is not an edge and cannot become one. Waiting for
+  a high jackpot is real but worth ~0.4% of RTP at the $1.4M level.
 
-  ACTION: pull the published per-wager jackpot odds from the game's info
-  screen in the NC Lottery app. That single number settles it.
+  The skeptical prior held: press reporting of 1-in-3.1M / 1-in-62M was
+  wrong or referred to a different price point. A game that flipped +EV at
+  routinely-reached levels would be a rolldown-grade exploit, and those get
+  closed fast (Cash WinFall lasted 8 years and was killed).
 """)
 
 # --- 2. EV contribution of the jackpot ----------------------------------
@@ -85,9 +100,14 @@ for level in (50_000, 372_000, 1_000_000, 1_400_000):
     print(f"  ${level:>11,}{row}")
 
 print("""
-  Playing at a high progressive is genuinely better than at a fresh reset.
-  How MUCH better depends entirely on the unknown odds -- somewhere between
-  a rounding error and a decisive edge.""")
+  Playing at a high progressive is genuinely better than at a fresh reset,
+  but at the confirmed 1-in-360M/dollar it is worth roughly a third of one
+  percent of RTP even at a $1.4M jackpot. A rounding error, not an edge.
+
+  Note: the progressive is funded FROM the payout budget ("a portion of
+  every bet placed in the game adds to the progressive jackpot" -- NC FAQ),
+  so a high pot is money earlier players contributed and did not collect.
+  Capturing it is real; the odds of doing so are not.""")
 
 # --- 3. Bet sizing: bold play -------------------------------------------
 print("\n" + "-" * 74)
@@ -138,8 +158,14 @@ print("-" * 74)
 print("DEBUNKED: 'TAKING A BREAK MAKES FREE SPINS HIT EARLY'")
 print("-" * 74)
 print("""
-  Slot RNGs are memoryless. There is no input for time since last session,
-  and that independence is a certification requirement, not a design choice.
+  CORRECTION: the original reasoning here was "slot RNGs are memoryless."
+  That is the right conclusion via the wrong mechanism. NC digital instants
+  are NOT RNG slots -- they draw from a predetermined finite pool, so plays
+  are sampled WITHOUT replacement and the pool does have state.
+
+  It still does not help you. The pool is statewide and enormous, your own
+  absence does not change it, and NC does not publish remaining-prize counts
+  for digital instants -- so the pool state is unobservable even in principle.
 
   Why it feels true:
     - Survivorship in memory: hot returns are memorable, dead returns are not

@@ -40,8 +40,9 @@ Comprehensive mathematical analysis of NC Cash 5 and scratch-off lottery games. 
 
 ## Open Questions
 
-- **What are Bison Bonanza's published per-wager jackpot odds?** Reporting conflicts (1-in-62M vs 1-in-3.1M vs an illustrative 1-in-30M). At 1-in-3.1M the game would be +EV above ~$372K, a level reached every few months; at 1-in-30M it never is. This single number is the blocking unknown.
-- **What is the base RTP for NC digital instants?** Not published.
+- ~~What are Bison Bonanza's published per-wager jackpot odds?~~ **RESOLVED:** 1 in 12,000,000 at a $30 wager = 1 in 360,000,000 per dollar. Breakeven would need a ~$46.8M jackpot; the NC record is $6.7M. The progressive is not an edge and cannot become one.
+- **What is the exact published RTP for each digital instant game?** Available in-app via "View Official Game Rules" but not aggregated anywhere. Digital payout is budgeted ~87%. Worth pulling and ranking.
+- **Digital instants are predetermined finite pools, not RNG slots** -- structurally identical to scratch-offs. End-of-life EV tracking would work, except NC does not publish prizes-remaining for them. That data gap is the only thing closing the angle.
 - **Does #917 cross into +EV before it ends Sep 4, 2026?** Trigger: remaining tickets below ~586,400 with both $2M prizes unclaimed.
 
 ## How to Use
@@ -74,7 +75,8 @@ python digital_instant_ev.py
 | Scratch-off EV tracking | Can find +EV games | Medium | Check weekly |
 | Anti-split numbers (32-43) | +50% expected payout | None | Built into tickets |
 | Covering design concentration | None (variance only) | Done | Built into tickets |
-| Progressive jackpot level | Real, size unknown | Low | INVESTIGATE |
+| Progressive jackpot level | +0.4% RTP at $1.4M | Low | DEAD END |
+| Digital instant EV tracking | Would work, no data | -- | BLOCKED |
 | Bold play bet sizing | None (variance only) | None | If playing anyway |
 | International rolldowns | Confirmed +EV at times | High | Monitor |
 

@@ -109,17 +109,23 @@ and the level is displayed, so there is nothing to infer.
 | 88% | **$372,000** | $3,600,000 | $7,440,000 |
 | 90% | $310,000 | $3,000,000 | $6,200,000 |
 
-**The blocking unknown is the actual per-wager jackpot odds.** Reporting
-conflicts: 1-in-62M, 1-in-3.1M, and a 1-in-30M figure that was an
-illustrative example. At 1-in-3.1M the game is strongly +EV above ~$372K, a
-level reached every few months. At 1-in-30M or worse it never gets there.
+**RESOLVED — the progressive is dead as an edge.** In-app game rules give
+**1 in 12,000,000 at a $30 wager**. Scaling proportionally, that is
+**1 in 360,000,000 per dollar** — an order of magnitude longer than the
+worst press figure.
 
-Skeptical prior: it is the long odds. A game that flipped +EV at routinely
-reached levels would be a rolldown-grade exploit, and those get closed fast.
-Bison Bonanza has run untouched since April 2024.
+| Base RTP | Jackpot needed to break even |
+|---|---|
+| 76% | $86,400,000 |
+| 87% | **$46,800,000** |
+| 90% | $36,000,000 |
 
-**Next step: pull the published per-wager jackpot odds from the game info
-screen in the app.**
+The pot resets at $50,000. The largest digital instant jackpot in NC history
+is **$6.7M** — a $40M shortfall. Playing at a $1.4M jackpot is worth about
+**+0.39% RTP** over playing at reset. Real, and a rounding error.
+
+The skeptical prior held. Press reporting (1-in-3.1M, 1-in-62M) was wrong or
+referred to a different price point.
 
 ### Bet sizing — bold play
 
@@ -151,3 +157,62 @@ sessions after a break, and "first few spins" being elastic in recall.
    fewer, larger wagers, then stop.
 5. The only genuinely trackable edges are structural: end-of-life scratch
    games and progressive jackpot levels.
+
+
+---
+
+## 2026-08-19 (later) — NC digital instants are not slots
+
+### They use a predetermined finite pool, not an RNG
+
+> "the NC Online Lottery issues a fixed number of digital tickets, and a
+> fixed number of those are winners" — BettingUSA
+>
+> "online slots use random number generators to determine outcomes, but
+> North Carolina's digital instants do not"
+
+**These are electronic scratch-offs.** Plays are sampled *without*
+replacement from a fixed pool, so unlike a true slot the pool genuinely has
+state. This is almost certainly a legal structure — it keeps digital
+instants inside lottery statutory authority instead of being classified as
+slot machines.
+
+**Correction to the earlier entry.** The prior debunking argued "slot RNGs
+are memoryless, and that independence is a certification requirement." Right
+conclusion, wrong mechanism. The break theory still fails, but because the
+pool is statewide and enormous, your own absence does not alter it, and the
+pool state is unobservable — not because outcomes are independent draws.
+
+### Why the finite pool does NOT open a tracking angle
+
+The scratch-off playbook (`scratch_ev_analysis.py`) works because NC
+publishes live prizes-remaining per game. **NC does not publish that data
+for digital instants.** Confirmed gap:
+
+> "the North Carolina Lottery breaks from convention by not publishing live
+> data on how many winning tickets remain unclaimed at each prize level"
+
+So the structure that *would* make end-of-life EV tracking possible exists,
+and the data that would make it actionable does not. That is what closes it.
+
+### What IS published
+
+- **Per-game RTP**, via **"View Official Game Rules"** inside each game in
+  the app. This is the single most useful number available and should be
+  pulled for every game played.
+- Digital payout was budgeted around **87%**. Overall lottery payout rose
+  from 66% (FY2023) to **76% (FY2025)**, driven by the shift to digital.
+- **Prizes scale in proportion to wager** (NC FAQ) — confirms EV per dollar
+  is flat across all bet sizes, so bet size is purely a variance choice.
+- The progressive is **funded from the payout budget**: "a portion of every
+  bet placed in the game adds to the progressive jackpot," updating roughly
+  every 15 seconds. A high pot is money earlier players contributed and did
+  not collect.
+
+### Standing conclusion on digital instants
+
+At ~87% RTP they are among the *better*-returning products NC offers —
+better than Cash 5 (43.9%) and comparable to the best scratch-offs (89.6%).
+None of them are positive, none can be tracked, and the progressive cannot
+close a $40M gap. The remaining open item is narrow: **pull the exact
+published RTP per game from the in-app rules** and rank them.
