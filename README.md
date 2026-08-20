@@ -8,7 +8,13 @@ Comprehensive mathematical analysis of NC Cash 5 and scratch-off lottery games. 
 - **`cash5_50tickets.py`** -- 50 Cash 5 tickets ($50 total) using Mandel hybrid strategy. Three cyclic orbits on numbers 32-43 (unpopular range) + 14 hybrid insurance tickets.
 - **`cash5_generator.py`** -- 25 Cash 5 tickets with Double Play option ($50 total).
 
+### Result Checking & Simulation
+- **`check_draw.py`** -- Exact payout checker for the 50-ticket set. Enumerates all 962,598 possible draws to produce the full portfolio payout distribution, plus the conditional distribution given k winning numbers in the 32-43 pool. Pass 5 numbers as arguments for a ticket-by-ticket breakdown of a specific draw.
+- **`scratch_volume_analysis.py`** -- Monte Carlo answer to "how many scratch tickets are worth buying?" Simulates P(profit) vs. volume against a real remaining-prize pool. Answer: P(profit) peaks at 2 tickets and collapses.
+- **`digital_instant_ev.py`** -- Progressive jackpot EV model for Bison Bonanza. Breakeven jackpot tables, bet-sizing (bold play) simulation, and the confirmed game specs.
+
 ### Research & Analysis
+- **`FINDINGS.md`** -- Running findings log, including results that overturned earlier claims.
 - **`LOTTERY_RESEARCH_COMPLETE.py`** -- Full PhD-level research compilation covering:
   - Every known lottery exploit in history (Mandel, Cash WinFall, Tipton, Ginther, Srivastava)
   - Academic papers (15+ from arXiv, SSRN, JRSS, Management Science)
@@ -26,8 +32,17 @@ Comprehensive mathematical analysis of NC Cash 5 and scratch-off lottery games. 
 1. **No currently operating US lottery game has a structural +EV exploit**
 2. **Best edge available:** Enter all tickets into NC Lucke-Rewards second-chance drawings (only 3-10% of people do this)
 3. **Scratch-off EV tracking** can occasionally find +EV games near end-of-life
-4. **Anti-split number selection** (numbers 32-43) increases expected payout by ~50% if you win
-5. **The only proven +EV strategy** (rolldown exploitation) was killed in 2012
+4. **Number selection never changes EV** -- covering designs reshape variance and split odds only. Verified by exhaustive enumeration in `check_draw.py`: the 50-ticket set averages $0.4394/ticket, identical to any 50 distinct tickets.
+5. **Volume never rescues a sub-100% game.** P(profit) peaks at 1-2 tickets and collapses toward zero. Buying out #917 entirely would cost $16.9M to return $15.1M.
+6. **If playing a negative-EV game anyway: spend less, and bet bolder.** EV is fixed, so variance is the only route to profit -- fewer/larger wagers beat grinding (Dubins & Savage bold play).
+7. **Progressive jackpots on digital instants are the one real "waiting" mechanism** -- rolldown-shaped, and the most promising open lead. See `FINDINGS.md`.
+8. **The only proven +EV strategy** (rolldown exploitation) was killed in 2012
+
+## Open Questions
+
+- **What are Bison Bonanza's published per-wager jackpot odds?** Reporting conflicts (1-in-62M vs 1-in-3.1M vs an illustrative 1-in-30M). At 1-in-3.1M the game would be +EV above ~$372K, a level reached every few months; at 1-in-30M it never is. This single number is the blocking unknown.
+- **What is the base RTP for NC digital instants?** Not published.
+- **Does #917 cross into +EV before it ends Sep 4, 2026?** Trigger: remaining tickets below ~586,400 with both $2M prizes unclaimed.
 
 ## How to Use
 
@@ -40,6 +55,15 @@ python scratch_ev_analysis.py
 
 # Read the full research
 python LOTTERY_RESEARCH_COMPLETE.py
+
+# Check a specific draw against the 50-ticket set
+python check_draw.py 12 34 37 41 43
+
+# Does buying more scratch tickets ever help? (no)
+python scratch_volume_analysis.py
+
+# Progressive jackpot EV model for digital instants
+python digital_instant_ev.py
 ```
 
 ## Strategy Summary
@@ -49,7 +73,9 @@ python LOTTERY_RESEARCH_COMPLETE.py
 | Lucke-Rewards second-chance | Near-infinite EV per free entry | Low | DO THIS |
 | Scratch-off EV tracking | Can find +EV games | Medium | Check weekly |
 | Anti-split numbers (32-43) | +50% expected payout | None | Built into tickets |
-| Covering design concentration | Cascade potential | Done | Built into tickets |
+| Covering design concentration | None (variance only) | Done | Built into tickets |
+| Progressive jackpot level | Real, size unknown | Low | INVESTIGATE |
+| Bold play bet sizing | None (variance only) | None | If playing anyway |
 | International rolldowns | Confirmed +EV at times | High | Monitor |
 
 ## Sources
